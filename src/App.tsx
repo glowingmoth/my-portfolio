@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import './App.css';
 import * as THREE from 'three';
-import { GizmoHelper, GizmoViewport, useGLTF } from '@react-three/drei';
+import { useGLTF } from '@react-three/drei';
 
 import { OrbitControls } from '@react-three/drei';
 
@@ -22,9 +22,7 @@ function MyTruck({
   const myRef = useRef<THREE.Mesh>(null!);
   const truck = useGLTF('/truck-draco.glb');
   useFrame((_, delta: number) => {
-    // myRef.current.rotation.x += 0.1 * delta;
     myRef.current.rotation.y += 0.1 * delta;
-    // myRef.current.rotation.z += 0.1 * delta;
   });
 
   useEffect(() => {
@@ -72,7 +70,6 @@ function App() {
   return (
     <div id="canvas-container">
       <Button onClick={toggleWireframe} />
-      {/* there is a bug with these counts and button click */}
       <div>Name: {stats?.name}</div>
       <div>Triangles: {stats?.triangleCount}</div>
       <div>Vertices: {stats?.vertexCount}</div>
@@ -80,16 +77,8 @@ function App() {
         <directionalLight intensity={4} castShadow position={[0, 5, 5]} />
         <OrbitControls />
 
-        {/* <MyAnimatedBox wire={wire} /> */}
         <MyTruck wire={wire} onStatsLoaded={setStats} />
         <ambientLight intensity={0.2} />
-        {/* <directionalLight color="red" position={[0, 0, 5]} /> */}
-        {/* <GizmoHelper
-          alignment="bottom-right" // widget alignment within scene
-          margin={[80, 80]} // widget margins (X, Y)
-        >
-          <GizmoViewport axisColors={['red', 'green', 'blue']} labelColor="black" />
-        </GizmoHelper> */}
       </Canvas>
     </div>
   );
