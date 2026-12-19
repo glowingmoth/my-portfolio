@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { ContactShadows, Environment, OrbitControls } from '@react-three/drei';
 import { ModelViewer } from './ModelViewer';
 import { ModelInfo } from './ModelInfo';
 import { MODELS, type ModelStats } from './data/models';
@@ -40,9 +40,15 @@ function App() {
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 3D Viewport */}
           <div className="lg:col-span-2 h-125 rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden relative">
-            <Canvas shadows camera={{ fov: 40, zoom: 1, position: [5, 8, 15] }}>
-              <directionalLight intensity={4} castShadow position={[0, 5, 5]} />
-              <OrbitControls />
+            <Canvas shadows camera={{ fov: 40, zoom: 1, position: [10, 10, 15] }}>
+              {/* TODO: Add buttons (in model info panel) to toggle the helpers below */}
+              {/* <gridHelper args={[20]} /> */}
+              {/* <axesHelper args={[10]} /> */}
+              <Environment preset="studio" environmentIntensity={0.7} />
+              <directionalLight intensity={1.5} castShadow position={[5, 8, 5]} />
+              <directionalLight intensity={0.6} position={[-5, 3, 5]} />
+              <ContactShadows position={[0, -1, 0]} opacity={0.4} scale={10} blur={2} />
+              <OrbitControls target={[0, 3, 0]} />
               <ModelViewer path={MODELS[0].path} wire={wire} onStatsLoaded={setStats} />
               <ambientLight intensity={0.2} />
             </Canvas>

@@ -16,7 +16,7 @@ export function ModelViewer({ path, wire, onStatsLoaded }: ModelViewerProps) {
 
   // Rotate the model
   useFrame((_, delta: number) => {
-    myRef.current.rotation.y += 0.1 * delta;
+    myRef.current.rotation.y += -0.1 * delta;
   });
 
   useEffect(() => {
@@ -41,5 +41,5 @@ export function ModelViewer({ path, wire, onStatsLoaded }: ModelViewerProps) {
     });
   }, [modelObj, wire]);
 
-  return <primitive ref={myRef} position={[0, -2, 0]} object={modelObj.scene} wireframe={wire} />;
+  return <primitive ref={myRef} position={[0, 0, 0]} object={modelObj.scene} wireframe={wire} />;
 }
