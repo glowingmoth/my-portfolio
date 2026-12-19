@@ -5,16 +5,50 @@ interface ModelInfoProps {
   stats: ModelStats;
 }
 
-// TODO: add some styling for this info card
 export function ModelInfo({ model, stats }: ModelInfoProps) {
   return (
-    <div>
-      <div>Name: {model.name}</div>
-      <div>Triangles: {stats.triangleCount}</div>
-      <div>Vertices: {stats.vertexCount}</div>
-      <div>File Size: {model.fileSize}</div>
-      <div>Compression: {model.compression}</div>
-      <div>Tools: {model.tools}</div>
+    <div className="space-y-4">
+      <div>
+        <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+          3D Asset Inspector
+        </span>
+        <h2 className="text-2xl font-bold text-white mt-1">{model.name}</h2>
+      </div>
+
+      {/* Spec Table */}
+      <dl className="divide-y divide-zinc-800 border-y border-zinc-800 text-sm">
+        <div className="flex justify-between py-2.5">
+          <dt className="text-zinc-400">Triangles</dt>
+          <dd className="font-mono text-zinc-100">{stats.triangleCount || '—'}</dd>
+        </div>
+        <div className="flex justify-between py-2.5">
+          <dt className="text-zinc-400">Vertices</dt>
+          <dd className="font-mono text-zinc-100">{stats.vertexCount || '—'}</dd>
+        </div>
+        <div className="flex justify-between py-2.5">
+          <dt className="text-zinc-400">File Size</dt>
+          <dd className="font-mono text-zinc-100">{model.fileSize}</dd>
+        </div>
+        <div className="flex justify-between py-2.5">
+          <dt className="text-zinc-400">Compression</dt>
+          <dd className="font-mono text-zinc-100">{model.compression}</dd>
+        </div>
+      </dl>
+
+      {/* Software / Pipeline Pills */}
+      <div>
+        <p className="text-xs text-zinc-400 mb-2">Pipeline & Tools</p>
+        <div className="flex flex-wrap gap-2">
+          {model.tools.map((tool) => (
+            <span
+              key={tool}
+              className="px-2.5 py-1 text-xs font-medium rounded-md bg-zinc-800 text-zinc-200 border border-zinc-700"
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

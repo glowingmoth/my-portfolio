@@ -4,7 +4,6 @@ import * as THREE from 'three';
 import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 
-// TODO: Make use of the model item details either in here or elsewhere
 interface ModelViewerProps {
   path: string;
   wire: boolean;

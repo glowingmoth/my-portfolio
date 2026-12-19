@@ -1,39 +1,94 @@
 import { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import './App.css';
-import { ModelInfo } from './ModelInfo';
-import { ModelViewer } from './ModelViewer';
 import { OrbitControls } from '@react-three/drei';
-import { MODELS, type ModelStats } from './data/models.ts';
-
-function Button({ onClick }: { onClick: () => void }) {
-  return (
-    <button onClick={onClick} type="button">
-      Toggle Wireframe
-    </button>
-  );
-}
+import { ModelViewer } from './ModelViewer';
+import { ModelInfo } from './ModelInfo';
+import { MODELS, type ModelStats } from './data/models';
 
 function App() {
   const [wire, setWire] = useState<boolean>(false);
   const [stats, setStats] = useState<ModelStats>({ triangleCount: '', vertexCount: '' });
 
-  const toggleWireframe = () => {
-    setWire((prev) => !prev);
-  };
-
-  // TODO: Below, need to make make this dynamic and iterate over the 3d models later
   return (
-    <div id="canvas-container">
-      <Button onClick={toggleWireframe} />
-      <ModelInfo model={MODELS[0]} stats={stats} />
-      <Canvas shadows>
-        <directionalLight intensity={4} castShadow position={[0, 5, 5]} />
-        <OrbitControls />
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      {/* Top Navbar / Intro */}
+      <header className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-zinc-800/80">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-white">Thomas Doig</h1>
+          <p className="text-sm text-zinc-400">Frontend Developer &amp; 3D Technical Artist</p>
+        </div>
+        <nav className="flex gap-5 text-sm text-zinc-400">
+          <a href="#projects" className="hover:text-white transition">
+            Projects
+          </a>
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-white transition"
+          >
+            GitHub
+          </a>
+          <a href="mailto:you@example.com" className="hover:text-white transition">
+            Contact
+          </a>
+        </nav>
+      </header>
 
-        <ModelViewer path={MODELS[0].path} wire={wire} onStatsLoaded={setStats} />
-        <ambientLight intensity={0.2} />
-      </Canvas>
+      <main className="max-w-6xl mx-auto px-6 py-10 space-y-16">
+        {/* Hero 3D Studio Showcase */}
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* 3D Viewport */}
+          <div className="lg:col-span-2 h-125 rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden relative">
+            <Canvas shadows>
+              <directionalLight intensity={4} castShadow position={[0, 5, 5]} />
+              <OrbitControls />
+              <ModelViewer path={MODELS[0].path} wire={wire} onStatsLoaded={setStats} />
+              <ambientLight intensity={0.2} />
+            </Canvas>
+            <span className="absolute bottom-3 left-4 text-xs text-zinc-500 pointer-events-none">
+              Drag to orbit • Scroll to zoom
+            </span>
+          </div>
+
+          {/* Right Side Specs & Controls */}
+          <aside className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 flex flex-col justify-between gap-6">
+            <ModelInfo model={MODELS[0]} stats={stats} />
+
+            <button
+              type="button"
+              onClick={() => setWire((prev) => !prev)}
+              className={`w-full py-2.5 px-4 rounded-lg font-medium text-sm transition cursor-pointer ${
+                wire
+                  ? 'bg-indigo-600 text-white hover:bg-indigo-500'
+                  : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700 border border-zinc-700'
+              }`}
+            >
+              {wire ? 'Hide Wireframe' : 'Show Wireframe'}
+            </button>
+          </aside>
+        </section>
+
+        {/* Additional Projects Section */}
+        <section id="projects" className="space-y-6">
+          <h2 className="text-xl font-bold text-white">Selected Work</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-3">
+              <h3 className="text-lg font-semibold text-white">Project Title</h3>
+              <p className="text-sm text-zinc-400">
+                Short 2-sentence description of a web app or 3D environment you built and the
+                problem it solved.
+              </p>
+              <div className="flex gap-2 pt-1">
+                <span className="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300">React</span>
+                <span className="text-xs px-2.5 py-1 rounded bg-zinc-800 text-zinc-300">
+                  TypeScript
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }
