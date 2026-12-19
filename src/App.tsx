@@ -40,7 +40,7 @@ function App() {
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 3D Viewport */}
           <div className="lg:col-span-2 h-125 rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden relative">
-            <Canvas shadows>
+            <Canvas shadows camera={{ fov: 40, zoom: 1, position: [5, 8, 15] }}>
               <directionalLight intensity={4} castShadow position={[0, 5, 5]} />
               <OrbitControls />
               <ModelViewer path={MODELS[0].path} wire={wire} onStatsLoaded={setStats} />

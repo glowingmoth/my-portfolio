@@ -41,5 +41,5 @@ export function ModelViewer({ path, wire, onStatsLoaded }: ModelViewerProps) {
     });
   }, [modelObj, wire]);
 
-  return <primitive ref={myRef} object={modelObj.scene} wireframe={wire} />;
+  return <primitive ref={myRef} position={[0, -2, 0]} object={modelObj.scene} wireframe={wire} />;
 }
