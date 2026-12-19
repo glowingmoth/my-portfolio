@@ -1,19 +1,19 @@
 import { useEffect, useRef } from 'react';
-import { type ModelItem, type ModelStats } from './data/models';
+import { type ModelStats } from './data/models';
 import * as THREE from 'three';
 import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 
 // TODO: Make use of the model item details either in here or elsewhere
 interface ModelViewerProps {
-  model: ModelItem;
+  path: string;
   wire: boolean;
   onStatsLoaded: (stats: ModelStats) => void;
 }
 
-export function ModelViewer({ model, wire, onStatsLoaded }: ModelViewerProps) {
+export function ModelViewer({ path, wire, onStatsLoaded }: ModelViewerProps) {
   const myRef = useRef<THREE.Mesh>(null!);
-  const modelObj = useGLTF(`${model.path}`);
+  const modelObj = useGLTF(`${path}`);
 
   // Rotate the model
   useFrame((_, delta: number) => {

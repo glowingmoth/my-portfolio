@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import './App.css';
+import { ModelInfo } from './ModelInfo';
 import { ModelViewer } from './ModelViewer';
 import { OrbitControls } from '@react-three/drei';
 import { MODELS, type ModelStats } from './data/models.ts';
@@ -21,16 +22,16 @@ function App() {
     setWire((prev) => !prev);
   };
 
+  // TODO: Below, need to make make this dynamic and iterate over the 3d models later
   return (
     <div id="canvas-container">
       <Button onClick={toggleWireframe} />
-      <div>Triangles: {stats?.triangleCount}</div>
-      <div>Vertices: {stats?.vertexCount}</div>
+      <ModelInfo model={MODELS[0]} stats={stats} />
       <Canvas shadows>
         <directionalLight intensity={4} castShadow position={[0, 5, 5]} />
         <OrbitControls />
 
-        <ModelViewer model={MODELS[0]} wire={wire} onStatsLoaded={setStats} />
+        <ModelViewer path={MODELS[0].path} wire={wire} onStatsLoaded={setStats} />
         <ambientLight intensity={0.2} />
       </Canvas>
     </div>
