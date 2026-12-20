@@ -12,6 +12,7 @@ function App() {
   const [selectedModelId, setSelectedModelId] = useState<string>('Truck');
 
   const chosenModel = (e: MouseEvent<HTMLButtonElement>) => {
+    console.log(e);
     setSelectedModelId(e.currentTarget.innerText);
     if (selectedModelId) {
       const foundModel = MODELS.find((obj) => obj.id === e.currentTarget.innerText)!;
@@ -44,22 +45,23 @@ function App() {
           </a>
         </nav>
       </header>
-      <div>
-        <button
-          className="border-2 border-solid rounded-md p-1 hover:bg-sky-700"
-          onClick={chosenModel}
-        >
-          Truck
-        </button>
-        <button
-          className="border-2 border-solid rounded-md p-1 hover:bg-sky-700"
-          onClick={chosenModel}
-        >
-          Construction
-        </button>
-      </div>
+
       <main className="max-w-6xl mx-auto px-6 py-10 space-y-16">
         {/* Hero 3D Studio Showcase */}
+        <div className="ml-5 mb-0">
+          <button
+            className={`border-t border-l border-r border-zinc-600 pl-2 pr-2 rounded-t-sm hover:bg-sky-700 ${selectedModelId === 'Truck' ? 'bg-zinc-800 rounded-t-sm' : 'text-zinc-400'}`}
+            onClick={chosenModel}
+          >
+            Truck
+          </button>
+          <button
+            className={`border-t border-l border-r border-zinc-600 1px pl-2 pr-2 rounded-t-sm hover:bg-sky-700 ${selectedModelId === 'Construction' ? 'bg-zinc-800 rounded-t-sm' : 'text-zinc-400'}`}
+            onClick={chosenModel}
+          >
+            Construction
+          </button>
+        </div>
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 3D Viewport */}
           <div className="lg:col-span-2 h-125 rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden relative">
