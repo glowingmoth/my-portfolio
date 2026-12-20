@@ -12,10 +12,11 @@ function App() {
   const [selectedModelId, setSelectedModelId] = useState<string>('Truck');
 
   const chosenModel = (e: MouseEvent<HTMLButtonElement>) => {
-    console.log('clicked'); // TODO: Fix bug where it's not switching models on first click
     setSelectedModelId(e.currentTarget.innerText);
-    const foundModel = MODELS.find((obj) => obj.id === selectedModelId)!;
-    setVisibleModel(foundModel);
+    if (selectedModelId) {
+      const foundModel = MODELS.find((obj) => obj.id === e.currentTarget.innerText)!;
+      setVisibleModel(foundModel);
+    }
   };
 
   return (
