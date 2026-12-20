@@ -82,7 +82,7 @@ function App() {
 
           {/* Right Side Specs & Controls */}
           <aside className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 flex flex-col justify-between gap-6">
-            <ModelInfo model={MODELS[0]} stats={stats} />
+            <ModelInfo model={visibleModel} stats={stats} />
 
             <button
               type="button"
