@@ -1,13 +1,22 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, OrbitControls } from '@react-three/drei';
 import { ModelViewer } from './ModelViewer';
 import { ModelInfo } from './ModelInfo';
-import { MODELS, type ModelStats } from './data/models';
+import { MODELS, type ModelItem, type ModelStats } from './data/models';
 
 function App() {
   const [wire, setWire] = useState<boolean>(false);
   const [stats, setStats] = useState<ModelStats>({ triangleCount: '', vertexCount: '' });
+  const [visibleModel, setVisibleModel] = useState<ModelItem>(MODELS[0]); // This is the truck
+  const [selectedModelId, setSelectedModelId] = useState<string>('Truck');
+
+  const chosenModel = (e: MouseEvent<HTMLButtonElement>) => {
+    console.log('clicked'); // TODO: Fix bug where it's not switching models on first click
+    setSelectedModelId(e.currentTarget.innerText);
+    const foundModel = MODELS.find((obj) => obj.id === selectedModelId)!;
+    setVisibleModel(foundModel);
+  };
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
@@ -34,7 +43,20 @@ function App() {
           </a>
         </nav>
       </header>
-
+      <div>
+        <button
+          className="border-2 border-solid rounded-md p-1 hover:bg-sky-700"
+          onClick={chosenModel}
+        >
+          Truck
+        </button>
+        <button
+          className="border-2 border-solid rounded-md p-1 hover:bg-sky-700"
+          onClick={chosenModel}
+        >
+          Construction
+        </button>
+      </div>
       <main className="max-w-6xl mx-auto px-6 py-10 space-y-16">
         {/* Hero 3D Studio Showcase */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -49,7 +71,8 @@ function App() {
               <directionalLight intensity={0.6} position={[-5, 3, 5]} />
               <ContactShadows position={[0, -1, 0]} opacity={0.4} scale={10} blur={2} />
               <OrbitControls target={[0, 3, 0]} />
-              <ModelViewer path={MODELS[0].path} wire={wire} onStatsLoaded={setStats} />
+
+              <ModelViewer path={visibleModel.path} wire={wire} onStatsLoaded={setStats} />
               <ambientLight intensity={0.2} />
             </Canvas>
             <span className="absolute bottom-3 left-4 text-xs text-zinc-500 pointer-events-none">

@@ -21,4 +21,12 @@ export const MODELS: ModelItem[] = [
     compression: 'Draco',
     tools: ['Blender', 'Substance Painter', 'Photoshop'],
   },
+  {
+    id: 'Construction',
+    name: 'Korean Hand Cart Set',
+    path: '/handCart.glb',
+    fileSize: '520KB',
+    compression: 'None',
+    tools: ['Blender'],
+  },
 ];
