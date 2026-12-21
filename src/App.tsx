@@ -12,7 +12,6 @@ function App() {
   const [selectedModelId, setSelectedModelId] = useState<string>('Truck');
 
   const chosenModel = (e: MouseEvent<HTMLButtonElement>) => {
-    console.log(e);
     setSelectedModelId(e.currentTarget.innerText);
     if (selectedModelId) {
       const foundModel = MODELS.find((obj) => obj.id === e.currentTarget.innerText)!;
