@@ -12,11 +12,11 @@ export function ModelInfo({ model, stats }: ModelInfoProps) {
         <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
           3D Asset Inspector
         </span>
-        <h2 className="text-2xl font-bold text-white mt-1">{model.name}</h2>
+        <h2 className="text-2xl font-bold text-emerald-400 font-mono mt-1">{model.name}</h2>
       </div>
 
       {/* Spec Table */}
-      <dl className="divide-y divide-zinc-800 border-y border-zinc-800 text-sm">
+      <dl className="divide-y border-y border-emerald-900/50 and divide-emerald-900/50 text-sm">
         <div className="flex justify-between py-2.5">
           <dt className="text-zinc-400">Triangles</dt>
           <dd className="font-mono text-zinc-100">{stats.triangleCount || '—'}</dd>
