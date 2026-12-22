@@ -1,4 +1,4 @@
-import { type ComponentRef, useRef, useState, type MouseEvent } from 'react';
+import { type ComponentRef, useRef, useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { ContactShadows, Environment, OrbitControls } from '@react-three/drei';
 import { ModelViewer } from './ModelViewer';
@@ -9,23 +9,7 @@ function App() {
   const [wire, setWire] = useState<boolean>(false);
   const [stats, setStats] = useState<ModelStats>({ triangleCount: '', vertexCount: '' });
   const [visibleModel, setVisibleModel] = useState<ModelItem>(MODELS[0]); // This is the truck
-  const [selectedModelId, setSelectedModelId] = useState<string>('Truck');
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-
-  const chosenModel = (e: MouseEvent<HTMLButtonElement>) => {
-    setSelectedModelId(e.currentTarget.innerText);
-    if (selectedModelId) {
-      const foundModel = MODELS.find((obj) => obj.id === e.currentTarget.innerText)!;
-      setVisibleModel(foundModel);
-    }
-  };
-
-  // TODO: Implement reset cammera feature
-  // const resetCamera = () => {
-  //   if (controlsRef.current) {
-  //     controlsRef.current.reset();
-  //   }
-  // };
 
   return (
     <div className="min-h-screen bg-[#030705] text-zinc-200">
@@ -40,14 +24,14 @@ function App() {
             Projects
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/glowingmoth"
             target="_blank"
             rel="noreferrer"
             className="hover:text-emerald-400 transition"
           >
             GitHub
           </a>
-          <a href="mailto:you@example.com" className="hover:text-emerald-400 transition">
+          <a href="mailto:thomasdoig@hotmail.com" className="hover:text-emerald-400 transition">
             Contact
           </a>
         </nav>
@@ -68,20 +52,22 @@ function App() {
       </div>
       <main className="max-w-6xl mx-auto px-6 py-10 space-y-16">
         {/* Hero 3D Studio Showcase */}
-        {/* <button onClick={resetCamera}>Reset Camera</button> */}
-        <div className="ml-5 mb-0 flex gap-2 mb-4">
-          <button
-            className={`border-t border-l border-r border-zinc-600 pl-2 pr-2 rounded-t-sm ${selectedModelId === 'Truck' ? 'matrix-pill-active' : 'matrix-pill-inactive'}`}
-            onClick={chosenModel}
-          >
-            Truck
-          </button>
-          <button
-            className={`border-t border-l border-r border-zinc-600 pl-2 pr-2 rounded-t-sm ${selectedModelId === 'Construction' ? 'matrix-pill-active' : 'matrix-pill-inactive'}`}
-            onClick={chosenModel}
-          >
-            Construction
-          </button>
+        <div className="flex gap-2 mb-4">
+          {MODELS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setVisibleModel(item);
+                controlsRef.current?.reset();
+              }}
+              className={
+                visibleModel.id === item.id ? 'matrix-pill-active' : 'matrix-pill-inactive'
+              }
+            >
+              {item.id}
+            </button>
+          ))}
         </div>
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* 3D Viewport */}
@@ -96,8 +82,9 @@ function App() {
               <directionalLight intensity={0.6} position={[-5, 3, 5]} />
               <ContactShadows position={[0, -1, 0]} opacity={0.4} scale={10} blur={2} />
               <OrbitControls ref={controlsRef} target={[0, 3, 0]} />
-
-              <ModelViewer path={visibleModel.path} wire={wire} onStatsLoaded={setStats} />
+              <Suspense fallback={null}>
+                <ModelViewer path={visibleModel.path} wire={wire} onStatsLoaded={setStats} />
+              </Suspense>
               <ambientLight intensity={0.2} />
             </Canvas>
             <span className="absolute bottom-3 left-4 text-xs text-zinc-500 pointer-events-none">
